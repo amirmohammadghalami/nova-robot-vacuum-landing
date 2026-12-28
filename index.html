@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>نوا | جاروبرقی رباتیک</title>
+<style>
+:root{--navy:#10234a;--mint:#5fe0b7;--soft:#e9faf4;--bg:#fff;--ink:#43526e;--line:#d8e2ee}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+svg{max-width:100%;display:block}
+h1,h2,h3{color:var(--navy);line-height:1.5}
+h1{font-size:clamp(1.8rem,5vw,3.2rem)}
+h2{font-size:clamp(1.4rem,3.5vw,2rem);margin-bottom:24px}
+.wrap{width:min(1100px,100% - 32px);margin-inline:auto}
+header{position:sticky;top:0;z-index:5;background:#fffffff2;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logo{font-size:1.5rem;font-weight:700;color:var(--navy)}
+nav{display:none;gap:22px}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:12px;padding:9px 20px;font:700 .95rem Tahoma,sans-serif;cursor:pointer;text-align:center}
+.btn.alt{background:none;color:var(--navy)}
+:focus-visible{outline:3px solid #159b73;outline-offset:3px}
+section{padding:56px 0}
+.tint{background:var(--soft)}
+.grid{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+.grid>*{min-width:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stage{background:var(--navy);border-radius:28px;padding:16px}
+.path{stroke:var(--mint);stroke-width:3;fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3s .3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.feat{border-top:3px solid var(--mint);padding-top:14px}
+.feat svg{width:40px;height:40px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;background:#fff;border-radius:16px;padding:20px}
+ol li::before{content:counter(s,persian);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--navy);font-weight:700}
+dl div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0}
+dt{font-weight:700;color:var(--navy)}
+table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:center;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:12px 6px}
+th{color:var(--navy)}
+th:last-child,td:last-child{background:var(--soft)}
+.price{border:2px solid var(--line);border-radius:20px;padding:24px}
+.price.best{background:var(--navy);border-color:var(--navy);color:#dbe5f7}
+.best h3,.best b{color:#fff}
+.best .btn{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.price b{display:block;font-size:1.6rem;color:var(--navy);margin:8px 0}
+.price .btn{display:block;margin-top:16px}
+ul{padding-inline-start:20px}
+.faq h3{font-size:1rem;border-bottom:1px solid var(--line)}
+.faq button{width:100%;display:flex;justify-content:space-between;gap:12px;background:none;border:0;padding:16px 0;font:700 1rem Tahoma,sans-serif;color:var(--navy);text-align:start;cursor:pointer}
+.faq button::after{content:"+"}
+.faq button[aria-expanded=true]::after{content:"−"}
+.faq p{padding:12px 0}
+form{background:#fff;border-radius:20px;padding:22px;box-shadow:0 12px 40px #10234a1a}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:4px}
+input,select{width:100%;min-width:0;font:1rem Tahoma,sans-serif;padding:11px;border:1px solid #a9b8cc;border-radius:10px;background:#fff;color:var(--navy);margin-bottom:4px}
+[aria-invalid=true]{border-color:#c62f3b}
+.err{color:#b4232f;font-size:.85rem;min-height:1.8em}
+form .btn{width:100%}
+#ok{background:var(--navy);color:#fff;border-radius:12px;padding:16px;margin-top:14px}
+footer{background:var(--navy);color:#dbe5f7;text-align:center;padding:28px 16px}
+.sticky{position:fixed;bottom:0;inset-inline:0;z-index:6;display:flex;gap:10px;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.sticky .btn{flex:1;min-width:0}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.g2,.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){nav{display:flex}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr;align-items:center;gap:40px}.sticky{display:none}body{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#top">نوا</a>
+<nav><a href="#features">مزیت‌ها</a><a href="#how">عملکرد</a><a href="#specs">مشخصات</a><a href="#price">قیمت</a><a href="#faq">سوالات</a></nav>
+<a class="btn" href="#contact">درخواست مشاوره</a>
+</div></header>
+
+<main id="top">
+<section><div class="wrap grid hero">
+<div>
+<h1>خانه تمیز می‌شود، شما به کارتان برسید</h1>
+<p>نوا، جاروبرقی رباتیکی که نقشه خانه را می‌کشد، مسیرش را برنامه‌ریزی می‌کند و جارو و تی را با هم انجام می‌دهد.</p>
+<div class="actions"><a class="btn" href="#contact">درخواست خرید</a><a class="btn alt" href="#compare">مقایسه مدل‌ها</a></div>
+</div>
+<div class="stage">
+<svg viewBox="0 0 400 340" role="img" aria-label="ربات نوا در حال پیمودن نقشه اتاق">
+<g fill="none" stroke="#ffffff33" stroke-width="3"><rect x="14" y="14" width="372" height="312" rx="12"/><path d="M230 14v90M14 210h100"/><rect x="270" y="40" width="85" height="55" rx="8"/></g>
+<path class="path" pathLength="1" d="M40 40H200V80H40V120H350V160H40V185H350V250H150V290H310"/>
+<ellipse cx="205" cy="232" rx="108" ry="100" fill="#0005"/>
+<circle cx="200" cy="215" r="102" fill="#f4f8fc"/>
+<circle cx="200" cy="215" r="86" fill="none" stroke="#cbd7e8" stroke-width="2"/>
+<path d="M118 165a96 96 0 0 1 164 0" fill="none" stroke="#10234a" stroke-width="10" stroke-linecap="round"/>
+<circle cx="200" cy="195" r="34" fill="#10234a"/><circle cx="200" cy="195" r="20" fill="none" stroke="#5fe0b7" stroke-width="5"/>
+<rect x="172" y="257" width="56" height="14" rx="7" fill="#5fe0b7"/>
+</svg>
+</div>
+</div></section>
+
+<section id="features" class="tint"><div class="wrap">
+<h2>چرا نوا؟</h2>
+<div class="grid g4">
+<div class="feat"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><h3>نقشه‌برداری هوشمند</h3><p>اتاق‌ها را می‌شناسد و می‌توانید محدوده ممنوع تعیین کنید.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3s7 7 7 11a7 7 0 0 1-14 0c0-4 7-11 7-11z"/></svg><h3>جارو و تی همزمان</h3><p>گردوغبار را می‌مکد و کف سخت را نم‌دار تی می‌کشد.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 10v4M11 9l-3 3h5l-3 3"/></svg><h3>بازگشت خودکار</h3><p>با کم شدن باتری به پایه برمی‌گردد و شارژ می‌شود.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><h3>کنترل با موبایل</h3><p>زمان‌بندی، انتخاب اتاق و قدرت مکش از داخل برنامه.</p></div>
+</div></div></section>
+
+<section id="how"><div class="wrap tint" style="border-radius:24px;padding:24px 16px">
+<h2>نحوه عملکرد</h2>
+<ol class="grid g4">
+<li><h3>پایه را بگذارید</h3><p>آن را کنار دیوار به برق بزنید و ربات را شارژ کنید.</p></li>
+<li><h3>نقشه بسازید</h3><p>در اولین دور، ربات فضای خانه را ثبت می‌کند.</p></li>
+<li><h3>برنامه بدهید</h3><p>اتاق و ساعت نظافت را در برنامه انتخاب کنید.</p></li>
+<li><h3>تحویل بگیرید</h3><p>ربات تمیز می‌کند و به پایه برمی‌گردد. مخزن را خالی کنید.</p></li>
+</ol></div></section>
+
+<section id="specs"><div class="wrap">
+<h2>مشخصات فنی مدل نوا پرو</h2>
+<dl class="grid g2" style="column-gap:40px;row-gap:0">
+<div><dt>قدرت مکش</dt><dd>۵۰۰۰ پاسکال</dd></div><div><dt>باتری</dt><dd>۵۲۰۰ میلی‌آمپرساعت</dd></div>
+<div><dt>زمان کار</dt><dd>تا ۱۶۰ دقیقه</dd></div><div><dt>مسیریابی</dt><dd>لیزری (LiDAR)</dd></div>
+<div><dt>مخزن غبار</dt><dd>۴۵۰ میلی‌لیتر</dd></div><div><dt>مخزن آب</dt><dd>۲۵۰ میلی‌لیتر</dd></div>
+<div><dt>ارتفاع</dt><dd>۹٫۵ سانتی‌متر</dd></div><div><dt>عبور از مانع</dt><dd>تا ۲ سانتی‌متر</dd></div>
+</dl>
+<p><small>مشخصات فرضی است و زمان کار به حالت مکش و نوع کف بستگی دارد.</small></p>
+</div></section>
+
+<section id="compare"><div class="wrap">
+<h2>مقایسه دو مدل</h2>
+<table>
+<thead><tr><th scope="col">ویژگی</th><th scope="col">نوا مینی</th><th scope="col">نوا پرو</th></tr></thead>
+<tbody>
+<tr><th scope="row">مسیریابی</th><td>ژیروسکوپی</td><td>لیزری</td></tr>
+<tr><th scope="row">مکش</th><td>۲۵۰۰ پاسکال</td><td>۵۰۰۰ پاسکال</td></tr>
+<tr><th scope="row">زمان کار</th><td>تا ۱۰۰ دقیقه</td><td>تا ۱۶۰ دقیقه</td></tr>
+<tr><th scope="row">نقشه و محدوده ممنوع</th><td>ندارد</td><td>دارد</td></tr>
+<tr><th scope="row">مناسب برای</th><td>خانه کوچک</td><td>خانه بزرگ و چنداتاقه</td></tr>
+</tbody></table>
+</div></section>
+
+<section id="price" class="tint"><div class="wrap">
+<h2>قیمت و شرایط خرید</h2>
+<div class="grid g3">
+<div class="price" style="background:#fff"><h3>نوا مینی</h3><b>۱۴٬۹۰۰٬۰۰۰ تومان</b><p>ربات، پایه شارژ و دو برس کناری</p><a class="btn alt" href="#contact" data-model="نوا مینی">درخواست نوا مینی</a></div>
+<div class="price best"><h3>نوا پرو</h3><b>۲۶٬۹۰۰٬۰۰۰ تومان</b><p>ربات، پایه شارژ، پد تی و فیلتر یدک</p><a class="btn" href="#contact" data-model="نوا پرو">درخواست نوا پرو</a></div>
+<div><h3>شرایط خرید (نمونه)</h3><ul><li>پرداخت نقدی یا دو قسط، پس از هماهنگی</li><li>۱۸ ماه ضمانت نمایشی</li><li>۷ روز مهلت بازگشت کالای استفاده‌نشده</li><li>هزینه و زمان ارسال هنگام مشاوره اعلام می‌شود</li></ul></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap faq" style="max-width:760px">
+<h2>سوالات متداول</h2>
+<h3><button aria-expanded="false" aria-controls="a1">روی فرش هم کار می‌کند؟</button></h3><p id="a1" hidden>بله، روی فرش‌های پرزکوتاه. برای فرش پرزبلند یا ریشه‌دار بهتر است محدوده ممنوع تعریف کنید.</p>
+<h3><button aria-expanded="false" aria-controls="a2">از پله سقوط نمی‌کند؟</button></h3><p id="a2" hidden>حسگرهای لبه اختلاف ارتفاع را تشخیص می‌دهند. در استفاده اول بر کارکرد ربات نظارت کنید.</p>
+<h3><button aria-expanded="false" aria-controls="a3">نگهداری آن سخت است؟</button></h3><p id="a3" hidden>مخزن را مرتب خالی کنید، موهای دور برس را بردارید و پد تی را بشویید.</p>
+<h3><button aria-expanded="false" aria-controls="a4">بدون اینترنت کار می‌کند؟</button></h3><p id="a4" hidden>دکمه روی دستگاه نظافت را شروع می‌کند؛ برای امکانات برنامه موبایل به اتصال نیاز است.</p>
+</div></section>
+
+<section id="contact" class="tint"><div class="wrap grid hero">
+<div><h2>درخواست خرید و مشاوره</h2><p>نام و شماره موبایل را وارد کنید تا برای انتخاب مدل مناسب خانه‌تان راهنمایی شوید.</p><p><small>این فرم نمایشی است و اطلاعات شما جایی ارسال یا ذخیره نمی‌شود.</small></p></div>
+<form id="f" novalidate>
+<label for="name">نام</label><input id="name" autocomplete="name" aria-describedby="e1"><p class="err" id="e1" aria-live="polite"></p>
+<label for="tel">شماره موبایل</label><input id="tel" type="tel" inputmode="tel" dir="ltr" placeholder="09123456789" autocomplete="tel" aria-describedby="e2"><p class="err" id="e2" aria-live="polite"></p>
+<label for="model">مدل</label><select id="model"><option>نیاز به مشاوره دارم</option><option>نوا مینی</option><option>نوا پرو</option></select>
+<button class="btn" style="margin-top:14px">ثبت درخواست</button>
+<div id="ok" role="status" hidden></div>
+</form>
+</div></section>
+</main>
+
+<footer>برند فرضی؛ نمونه طراحی</footer>
+<div class="sticky"><a class="btn" href="#contact" data-model="نیاز به مشاوره دارم">مشاوره</a><a class="btn" style="background:var(--mint);border-color:var(--mint);color:var(--navy)" href="#contact">درخواست خرید</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{
+ const open=b.getAttribute('aria-expanded')!=='true';
+ b.setAttribute('aria-expanded',open);
+ $(b.getAttribute('aria-controls')).hidden=!open;
+});
+document.querySelectorAll('[data-model]').forEach(a=>a.addEventListener('click',()=>$('model').value=a.dataset.model));
+function check(input,err,valid,msg){
+ input.setAttribute('aria-invalid',!valid);
+ $(err).textContent=valid?'':msg;
+ return valid;
+}
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('name').value.trim();
+ const tel=$('tel').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\s-]/g,'').replace(/^(\+98|0098)/,'0');
+ const a=check($('name'),'e1',/^[\p{L}\u200c ]{2,50}$/u.test(name),'نام را با حداقل دو حرف وارد کنید.');
+ const b=check($('tel'),'e2',/^09\d{9}$/.test(tel),'شماره موبایل ۱۱ رقمی و با ۰۹ شروع شود.');
+ $('ok').hidden=true;
+ if(!a||!b){$(a?'tel':'name').focus();return}
+ $('ok').textContent=name+' عزیز، درخواست شما با موفقیت ثبت شد. (پیام نمایشی)';
+ $('ok').hidden=false;
+ e.target.reset();
+});
+</script>
+</body>
+</html>
